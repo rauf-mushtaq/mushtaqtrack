@@ -32,12 +32,13 @@ service cloud.firestore {
       allow read: if signedIn();
       allow write: if mine(uid);
     }
-    // Reports about players and their tracks (from the Report button). Anyone
-    // signed in can send one, as themselves; only the owner can read or delete
-    // them (Firebase console > Firestore Database > Data > reports).
-    match /reports/{id} {
-      allow create: if signedIn()
-        && request.resource.data.from == request.auth.uid
+    // Reports about players and their tracks (from the Report button), filed
+    // under the reporter's id. Anyone signed in can send one, as themselves;
+    // only the owner can read or delete them (Firebase console > Firestore
+    // Database > Data > reports > a reporter's id > sent).
+    match /reports/{uid}/sent/{id} {
+      allow create: if signedIn() && request.auth.uid == uid
+        && request.resource.data.from == uid
         && request.resource.data.keys().hasOnly(['v', 'about', 'from', 'why', 'note', 'name', 'chat', 'track', 'where', 'at'])
         && request.resource.data.about is string && request.resource.data.about.size() <= 128
         && request.resource.data.note is string && request.resource.data.note.size() <= 400
