@@ -10,7 +10,7 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
     function signedIn() { return request.auth != null; }
-    function isOwner() { return signedIn() && request.auth.uid == 'PASTE_YOUR_PLAYER_ID_HERE'; }
+    function isOwner() { return signedIn() && request.auth.uid == 'vjYrgACQ22fGTkRh3UgE3wWnFJE2'; }
     function mine(uid) { return signedIn() && (request.auth.uid == uid || isOwner()); }
 
     // Each player's published tracks.

@@ -17,7 +17,7 @@ window.MUSHTAQ_ONLINE = {
     appId: '1:593758357329:web:d8e73bbfddc28d33ee7570',
   },
   // Your player id, which lets you remove anyone's tracks and times.
-  ownerUid: '',
+  ownerUid: 'vjYrgACQ22fGTkRh3UgE3wWnFJE2',
 };
 
 /* Filled in, it looks like this:
