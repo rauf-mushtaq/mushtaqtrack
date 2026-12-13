@@ -108,7 +108,7 @@ App Store Connect → your app → **iOS App 1.0 Prepare for Submission**.
 > • Night tracks, drifting, checkpoints and instant restarts
 > • Touch controls for iPhone and iPad, or plug in a controller or keyboard
 >
-> No ads. No in-app purchases. No tracking.
+> No ads. No tracking. (From 1.1: optional Pro cars to buy.)
 
 **Keywords** (100 characters max):
 > racing,stunt,car,loop,track,time trial,ghost,drift,editor,racer,arcade,low poly,speedrun
@@ -178,3 +178,25 @@ Then click **Add for Review → Submit to App Review**. A review usually takes
   (Claude can do this and push it.) On the Mac: `git pull`, increase **Build**
   (and **Version** for bigger changes) under target App → General, then repeat
   Parts 5–7. You only need to fill in "What's New" again.
+
+## Update 1.1 — Pro cars (in-app purchases)
+
+Monetization → In-App Purchases → **+** → **Non-Consumable**, once per car. Price **£0.99**.
+Review screenshot: the matching picture in `app-store/pro-cars/`.
+
+| Reference name | Product ID | Screenshot |
+|---|---|---|
+| Sunstreak | `mushtaqtrack.car.jet` | pro-jet.jpg |
+| Lumen X | `mushtaqtrack.car.aurora` | pro-aurora.jpg |
+| Nightshade | `mushtaqtrack.car.shade` | pro-shade.jpg |
+| Aurum | `mushtaqtrack.car.aurum` | pro-aurum.jpg |
+| Vortex | `mushtaqtrack.car.vortex` | pro-vortex.jpg |
+| Vaporline | `mushtaqtrack.car.retro` | pro-retro.jpg |
+| Dune Raider | `mushtaqtrack.car.raider` | pro-raider.jpg |
+| Ice Comet | `mushtaqtrack.car.comet` | pro-comet.jpg |
+| Rocket Kart | `mushtaqtrack.car.rocket` | pro-rocket.jpg |
+| Silver Agent | `mushtaqtrack.car.agent` | pro-agent.jpg |
+
+The Product ID must match exactly. In the 1.1 description, replace "No in-app
+purchases" with "Optional Pro cars to buy", and add the purchases to the version
+before submitting. Purchases only work once the Paid Apps Agreement is Active.
