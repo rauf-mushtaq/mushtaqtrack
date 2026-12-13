@@ -1,0 +1,3 @@
+node_modules
+# Made by tools/build_ios.py; its copy in ios/App/App/public is the one kept.
+www

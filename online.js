@@ -29,7 +29,11 @@
   window.claude = Object.freeze({ use: name => ready.then(api => api[name] || null) });
 
   async function start() {
-    firebase.initializeApp(cfg.firebase);
+    // Only anonymous sign-in is used, which doesn't need authDomain. Without it
+    // Firebase doesn't load its sign-in page in a hidden frame at start-up, which
+    // can stall inside an iPhone or iPad app.
+    const options = Object.assign({}, cfg.firebase); delete options.authDomain;
+    firebase.initializeApp(options);
     const auth = firebase.auth(), fs = firebase.firestore(), rtdb = firebase.database();
     if (cfg.emulators) { // local testing with the Firebase emulators
       auth.useEmulator('http://127.0.0.1:9099'); fs.useEmulator('127.0.0.1', 8080); rtdb.useEmulator('127.0.0.1', 9000);

@@ -1,0 +1,12 @@
+App/build
+App/Pods
+App/output
+DerivedData
+xcuserdata
+
+# Cordova plugins for Capacitor (none are used)
+capacitor-cordova-ios-plugins
+
+# App/App/public (the game), App/App/capacitor.config.json and App/App/config.xml
+# are made by tools/build_ios.py --sync, and kept here so that the project
+# builds with nothing but Xcode.
