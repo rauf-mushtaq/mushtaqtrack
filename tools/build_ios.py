@@ -65,7 +65,7 @@ css = fetch(FONTS_CSS, 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) A
 urls = sorted(set(re.findall(r'url\((https://fonts\.gstatic\.com/[^)]+)\)', css)))
 assert urls, 'no font files in the stylesheet'
 for i, u in enumerate(urls):
-    name = f'font-{i:02d}' + pathlib.PurePosixPath(u).suffix
+    name = f'font-{i:02d}' + (pathlib.PurePosixPath(u).suffix or '.woff2') # (Google's links may have no extension; Safari is sent woff2)
     (www / 'fonts' / name).write_bytes(fetch(u))
     css = css.replace(u, name)
 (www / 'fonts' / 'fonts.css').write_text(css, encoding='utf-8')
