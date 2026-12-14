@@ -200,3 +200,10 @@ Review screenshot: the matching picture in `app-store/pro-cars/`.
 The Product ID must match exactly. In the 1.1 description, replace "No in-app
 purchases" with "Optional Pro cars to buy", and add the purchases to the version
 before submitting. Purchases only work once the Paid Apps Agreement is Active.
+
+**What's New in 1.1** (paste into the version's "What's New" box):
+
+> • 10 Pro cars, £0.99 each, with their own Pro leaderboards.
+> • 10 Pro tracks, built for Pro-car speed: long straights, fast sweepers, banks, loops and a super boost leap. Only a Pro car can race them.
+> • Easier handling at high speed: fast cars hold their line through corners and quick direction changes.
+> • Kerbs are now ramps you can drive over.
