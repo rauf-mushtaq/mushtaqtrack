@@ -53,5 +53,16 @@
 	<false/>
 	<key>LSApplicationCategoryType</key>
 	<string>public.app-category.racing-games</string>
+	<key>GADApplicationIdentifier</key>
+	<string>ca-app-pub-3940256099942544~1458002511</string>
+	<key>MTRewardedAdUnit</key>
+	<string>ca-app-pub-3940256099942544/1712485313</string>
+	<key>SKAdNetworkItems</key>
+	<array>
+		<dict>
+			<key>SKAdNetworkIdentifier</key>
+			<string>cstr6suwn9.skadnetwork</string>
+		</dict>
+	</array>
 </dict>
 </plist>

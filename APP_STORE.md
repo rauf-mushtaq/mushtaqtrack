@@ -207,3 +207,114 @@ before submitting. Purchases only work once the Paid Apps Agreement is Active.
 > • 10 Pro tracks, built for Pro-car speed: long straights, fast sweepers, banks, loops and a super boost leap. Only a Pro car can race them.
 > • Easier handling at high speed: fast cars hold their line through corners and quick direction changes.
 > • Kerbs are now ramps you can drive over.
+
+## Car Designer, Car of the Month and rewarded ads (AdMob)
+
+The Car Designer opens after an ad. In the app that's a **rewarded ad** from
+Google AdMob; until AdMob is set up (below), the app shows the game's own
+one-minute ad instead, so everything works without it. Put this in whichever
+version you send next (1.1 if it hasn't gone yet).
+
+The ad code is in `ios-app/ios/App/App/AdsPlugin.swift`. It only switches on
+once Google's SDK is in the project (step 4). It hasn't been compiled yet,
+because that needs Xcode on your Mac: if Xcode shows an error in that file,
+send Claude the error.
+
+**1. Publish the new Firestore rules** (needed for Car of the Month). Firebase
+console → **Firestore Database → Rules**, paste the whole of `firestore.rules`,
+**Publish**.
+
+**2. Create the AdMob app and ad unit.**
+1. Go to <https://admob.google.com> and sign in with your Google account
+   (accept the terms and fill in your country and time zone).
+2. **Apps → Add app → iOS.** "Is the app listed on a supported app store?":
+   choose **Yes** and search for MushtaqTrack if it's live, otherwise **No**
+   (link it to the App Store listing later, under **App settings**). App name
+   `MushtaqTrack` → **Add app**.
+3. Copy the **App ID** (it looks like `ca-app-pub-1234567890123456~1234567890`).
+4. **Ad units → Add ad unit → Rewarded.** Name it `Car Designer`. Reward:
+   amount `1`, item `Designer`. Leave the rest → **Create ad unit**. Copy the
+   **ad unit ID** (`ca-app-pub-1234567890123456/1234567890`).
+5. **Privacy & messaging → European regulations (GDPR) → Create message.**
+   Pick the MushtaqTrack app, your privacy policy URL
+   (`https://rauf-mushtaq.github.io/mushtaqtrack/privacy.html`), and
+   **Publish**. Players in the UK and EU then get Google's consent form before
+   their first ad. Don't create an "IDFA explainer": the app doesn't ask to
+   track.
+6. **Payments**: add your name, address and bank details, or AdMob can't pay you.
+
+**3. Get the latest code onto your Mac** (Terminal):
+```
+cd mushtaqtrack && git pull
+cd ios-app && npm run build
+open ios/App/App.xcodeproj
+```
+
+**4. Add Google's SDK in Xcode.**
+1. **File → Add Package Dependencies…**
+2. Paste `https://github.com/googleads/swift-package-manager-google-mobile-ads.git`
+   in the search box. Dependency Rule: **Up to Next Major Version**, `12.0.0`.
+   **Add Package**. Tick **GoogleMobileAds**, target **App** → **Add Package**.
+3. Do the same for
+   `https://github.com/googleads/swift-package-manager-google-user-messaging-platform.git`
+   (rule: **Up to Next Major Version**, `3.0.0`), product **UserMessagingPlatform**,
+   target **App**. That's the consent form.
+
+**5. Test with Google's test ads first.** `App/App/Info.plist` already has
+Google's test IDs in `GADApplicationIdentifier` and `MTRewardedAdUnit`, which
+only ever show test ads. Run the app on your iPhone (▶), open the **Garage →
+Design your own car → Watch the ad**. You should see Google's consent form (in
+the UK), then an ad marked "Test Ad"; after it the designer opens. Closing the
+ad before its reward opens nothing.
+
+**6. Put in your own IDs before you archive.** In Xcode open
+`App/App/Info.plist` and set:
+- `GADApplicationIdentifier` → your **App ID** (from 2.3)
+- `MTRewardedAdUnit` → your **ad unit ID** (from 2.4)
+
+Don't tap your own live ads (Google can close the account for it). To keep
+testing on your iPhone with real IDs, add it under AdMob → **Settings → Test
+devices** first.
+
+`SKAdNetworkItems` in Info.plist has Google's own entry. Google's page "Update
+your Info.plist" has a longer list for other ad buyers; adding it is optional.
+
+**7. App Store Connect.**
+1. **App Privacy → Edit.** Answer that the app now collects data, and add
+   (each: **not** linked to the user, **not** used for tracking, purpose
+   **Third-Party Advertising**; for the Diagnostics ones also **Analytics**):
+   - Location → **Coarse Location**
+   - Identifiers → **Device ID**
+   - Usage Data → **Product Interaction**, **Advertising Data**
+   - Diagnostics → **Crash Data**, **Performance Data**, **Other Diagnostic Data**
+   Google's page "Prepare for Apple's App Store data disclosure requirements"
+   lists what the SDK collects, if you want to check. (The privacy policy at
+   `privacy.html` already covers the ads.)
+2. If the age rating questions ask about ads, answer **Yes**.
+3. In the description, change "No ads. No tracking." to "No tracking. The
+   only ads are ones you choose to watch, to open the Car Designer."
+4. Bump the **Build** number (Xcode → target App → General), **Product →
+   Archive → Distribute App**, then add the build to the version.
+5. In **Notes for the reviewer** add: "The Car Designer (Garage → Design your
+   own car) opens after a rewarded ad the player chooses to watch. Players can
+   enter a design for Car of the Month; the developer picks one each month in
+   the game."
+
+**8. (Optional) app-ads.txt.** AdMob pays best when it can check an
+`app-ads.txt` file on your website. The file has to be at the root of the
+domain, `https://rauf-mushtaq.github.io/app-ads.txt`, which on GitHub Pages
+means a repository named `rauf-mushtaq.github.io`. AdMob shows the line to put
+in it under **Apps → View all apps → app-ads.txt**. Ask Claude to set it up
+when you're there.
+
+**Picking the Car of the Month.** Open the game in the browser that's the
+owner (the one whose player id is `ownerUid`). Garage → **Review entries** shows
+this month's and last month's entries in the showroom, one at a time
+(Previous / Next). **Pick this car** puts it in everyone's garage, with a 🏆
+and its maker's name, until you pick another or press **Remove the Car of the
+Month**. Its maker gets a message the next time they open the game.
+
+**What's New** (add to the version's text):
+
+> • Car Designer: build your own car (body, shape, paint, stripes, number, wheels, wing, lights, underglow) and drive it anywhere. Watch an ad to open it.
+> • Car of the Month: enter your design. Each month one player's car is picked for everyone to drive, with their name on it.
