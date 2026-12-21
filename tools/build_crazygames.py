@@ -5,8 +5,8 @@
 #   - window.MT_PORTAL is set, so challenges are codes rather than links back to
 #     this site (CrazyGames doesn't allow links to the game elsewhere),
 #   - the online features stay on (online.js and online-config.js, Firebase),
-#     shared with the hosted page, except selling the Pro cars through Stripe
-#     (online.js leaves it out when MT_PORTAL is set, and it's switched off here too).
+#     shared with the hosted page,
+#   - the website's card shop for the Pro cars (webshop.js) is left out.
 # Usage: python3 tools/build_crazygames.py [out.zip]   (run from the repository root)
 import io, sys, urllib.request, zipfile, pathlib
 
@@ -25,6 +25,7 @@ swap(f'<script src="{THREE}"></script>', '<script src="three.min.js"></script>')
 swap(f'<script src="{AMMO}"></script>', '<script src="ammo.js"></script>')
 swap('<link rel="manifest" href="manifest.webmanifest">\n', '')
 swap('<link rel="apple-touch-icon" href="icon-180.png">\n', '')
+swap('<script src="webshop.js"></script>\n', '')
 swap("<script>if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));</script>\n", '')
 swap('<script src="online-config.js"></script>', "<script>window.MT_PORTAL = 'crazygames';</script>\n<script src=\"online-config.js\"></script>")
 
@@ -34,7 +35,7 @@ def fetch(url):
 files = {
     'index.html': html.encode('utf-8'),
     'online.js': (root / 'online.js').read_bytes(),
-    'online-config.js': (root / 'online-config.js').read_bytes() + b'\nif (window.MUSHTAQ_ONLINE) window.MUSHTAQ_ONLINE.payments = null; // no Stripe on game portals\n',
+    'online-config.js': (root / 'online-config.js').read_bytes(),
     'agent-theme.mp3': (root / 'agent-theme.mp3').read_bytes(),
     'music-menu.mp3': (root / 'music-menu.mp3').read_bytes(),
     'music-race.mp3': (root / 'music-race.mp3').read_bytes(),

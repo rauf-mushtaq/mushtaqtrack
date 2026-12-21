@@ -5,10 +5,10 @@
 // payment has gone through. The iPhone and iPad app never uses them: it sells
 // the Pro cars through Apple, as the App Store requires.
 //
-//   checkout       (called by the game) makes a Stripe Checkout page for one car
+//   checkout       (called by webshop.js) makes a Stripe Checkout page for one car
 //   stripeWebhook  (called by Stripe)   gives the car once the payment is in, and
 //                                       takes it back if it's refunded or disputed
-//   redeem         (called by the game) brings a purchase code's cars to this browser
+//   redeem         (called by webshop.js) brings a purchase code's cars to this browser
 //
 // What's kept, in Cloud Firestore (only these functions write it):
 //   purchases/<player id>  {cars, code}  what that browser owns (it can read its own)
@@ -30,7 +30,7 @@ const Stripe = require('stripe');
 
 initializeApp();
 const db = getFirestore();
-// europe-west2 is London. The game's online-config.js names the same region.
+// europe-west2 is London. The website's webshop.js names the same region.
 setGlobalOptions({ region: 'europe-west2', maxInstances: 5 });
 
 // The secrets, kept in Google Cloud Secret Manager (firebase functions:secrets:set).

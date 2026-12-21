@@ -158,9 +158,12 @@ required: No**. In **Notes**, paste:
 > leaderboards, shared tracks, race rooms and City chat). Chat and names
 > are filtered for offensive words. Reports are reviewed within 24 hours, and
 > Settings → "Delete" removes the player's online data.
-> The garage contains one car reserved for the developer, which is unlocked with
-> the developer's password. It is not a hidden game feature, and players can't
-> buy it.
+> Nothing in the game is hidden or locked behind a password or secret code. The 10 Pro
+> cars are in-app purchases (Garage → tap a Pro car → Buy; "Restore purchases"
+> is under the Pro cars). The Car Designer (Garage → Design your own car) opens
+> after an ad the player chooses to watch. On the developer's own device only,
+> there are moderation buttons (remove a leaderboard time or a shared track, and
+> review Car of the Month entries).
 
 Then click **Add for Review → Submit to App Review**. A review usually takes
 1–3 days. If Apple asks a question, it appears in App Store Connect; reply there.
@@ -183,7 +186,8 @@ Then click **Add for Review → Submit to App Review**. A review usually takes
 
 Monetization → In-App Purchases → **+** → **Non-Consumable**, once per car. Price **£0.99**.
 (The website can also sell them by card through Stripe, see README.md. That's never in
-the app: `tools/build_ios.py` switches it off there, as Apple requires in-app purchase.)
+the app: the code for it is only in `webshop.js`, which `tools/build_ios.py` leaves out
+of the app, as Apple requires in-app purchase.)
 Review screenshot: the matching picture in `app-store/pro-cars/`.
 
 | Reference name | Product ID | Screenshot |
@@ -202,6 +206,24 @@ Review screenshot: the matching picture in `app-store/pro-cars/`.
 The Product ID must match exactly. In the 1.1 description, replace "No in-app
 purchases" with "Optional Pro cars to buy", and add the purchases to the version
 before submitting. Purchases only work once the Paid Apps Agreement is Active.
+
+**After the Guideline 5.6 rejection of 1.0.** Apple rejected 1.0 because one car was
+unlocked with a developer password. That's gone from 1.1: there's no password, no
+reserved name and nothing hidden. To send 1.1 instead of 1.0:
+1. In App Store Connect, open the rejected **iOS App 1.0** and change its version
+   number to **1.1** (an app that's never been released can rename its version).
+2. Create the 10 purchases above, and on the version page, under **In-App
+   Purchases and Subscriptions**, add all 10.
+3. On the Mac: `git pull`; in Xcode (target App → General) check **Version** is 1.1
+   and raise **Build** by one; **Product → Archive → Distribute App**.
+4. When the build has processed, choose it on the version page, replace the
+   reviewer **Notes** with the ones in Part 7, and **Add for Review**.
+5. Reply to Apple's message in **App Review** (Resolution Center), for example:
+   "Thank you for the review. The car that was unlocked with a developer password
+   has been removed. Version 1.1 has no passwords, secret codes or hidden
+   features: every car is earned by playing, made in the Car Designer, or one of
+   the 10 Pro cars sold as in-app purchases. The developer's device only has moderation buttons for
+   player content, described in the review notes."
 
 **What's New in 1.1** (paste into the version's "What's New" box):
 
@@ -299,8 +321,8 @@ your Info.plist" has a longer list for other ad buyers; adding it is optional.
    Archive → Distribute App**, then add the build to the version.
 5. In **Notes for the reviewer** add: "The Car Designer (Garage → Design your
    own car) opens after a rewarded ad the player chooses to watch. Players can
-   enter a design for Car of the Month; the developer picks one each month in
-   the game."
+   enter a design for Car of the Month; the developer picks one each month with
+   a review button that only shows on the developer's own device."
 
 **8. (Optional) app-ads.txt.** AdMob pays best when it can check an
 `app-ads.txt` file on your website. The file has to be at the root of the
