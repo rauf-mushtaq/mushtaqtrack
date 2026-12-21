@@ -5,7 +5,8 @@
 #   - window.MT_PORTAL is set, so challenges are codes rather than links back to
 #     this site (CrazyGames doesn't allow links to the game elsewhere),
 #   - the online features stay on (online.js and online-config.js, Firebase),
-#     shared with the hosted page.
+#     shared with the hosted page, except selling the Pro cars through Stripe
+#     (online.js leaves it out when MT_PORTAL is set, and it's switched off here too).
 # Usage: python3 tools/build_crazygames.py [out.zip]   (run from the repository root)
 import io, sys, urllib.request, zipfile, pathlib
 
@@ -33,7 +34,7 @@ def fetch(url):
 files = {
     'index.html': html.encode('utf-8'),
     'online.js': (root / 'online.js').read_bytes(),
-    'online-config.js': (root / 'online-config.js').read_bytes(),
+    'online-config.js': (root / 'online-config.js').read_bytes() + b'\nif (window.MUSHTAQ_ONLINE) window.MUSHTAQ_ONLINE.payments = null; // no Stripe on game portals\n',
     'agent-theme.mp3': (root / 'agent-theme.mp3').read_bytes(),
     'music-menu.mp3': (root / 'music-menu.mp3').read_bytes(),
     'music-race.mp3': (root / 'music-race.mp3').read_bytes(),

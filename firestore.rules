@@ -61,5 +61,12 @@ service cloud.firestore {
       allow read: if signedIn();
       allow write: if isOwner();
     }
+    // The Pro cars each player has bought on the website (through Stripe). Only
+    // the Cloud Functions in functions/ write these; each player reads their own.
+    // (The functions' other records, wallets/ and orders/, aren't open to players
+    // at all: nothing here allows them.)
+    match /purchases/{uid} {
+      allow read: if signedIn() && request.auth.uid == uid;
+    }
   }
 }

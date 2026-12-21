@@ -1,0 +1,12 @@
+{
+  "name": "mushtaqtrack-functions",
+  "private": true,
+  "description": "Cloud Functions for selling the Pro cars on the website through Stripe. See README.md.",
+  "main": "index.js",
+  "engines": { "node": "22" },
+  "dependencies": {
+    "firebase-admin": "14.5.1",
+    "firebase-functions": "7.4.0",
+    "stripe": "23.2.0"
+  }
+}

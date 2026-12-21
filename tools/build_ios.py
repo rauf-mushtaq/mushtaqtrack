@@ -5,7 +5,8 @@
 #   - the fonts go in fonts/ (with their licences),
 #   - the web-app install parts (manifest, icons, service worker) are left out,
 #   - the online features stay on (online.js and online-config.js, Firebase),
-#     shared with the hosted page.
+#     shared with the hosted page, except selling the Pro cars through Stripe,
+#     which is switched off (the app sells them through Apple, as Apple requires).
 # With --sync it then runs `npx cap sync ios` (Capacitor, Node 24 or newer: set
 # CAP to another command to run it some other way), which copies www into the
 # Xcode project, and puts a copy of Capacitor's iOS sources where Capacitor
@@ -26,6 +27,9 @@ FIREBASE_FILES = ['firebase-app-compat.js', 'firebase-auth-compat.js', 'firebase
 FONTS_CSS = 'https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=Barlow:wght@400;600&family=Azeret+Mono:wght@500;700&display=swap'
 FONT_LICENCES = {'Chakra Petch': 'chakrapetch', 'Barlow': 'barlow', 'Azeret Mono': 'azeretmono'}
 MEDIA = ['agent-theme.mp3', 'music-menu.mp3', 'music-race.mp3', 'music-night.mp3', 'music-breaks.mp3', 'music-rock.mp3']
+
+# Added to the app's online-config.js: no Stripe in the app.
+NO_STRIPE = "\n// In the iPhone and iPad app the Pro cars are bought through Apple, never Stripe.\nif (window.MUSHTAQ_ONLINE) window.MUSHTAQ_ONLINE.payments = null;\n"
 
 def fetch(url, ua=None):
     req = urllib.request.Request(url, headers={'User-Agent': ua} if ua else {})
@@ -53,7 +57,7 @@ if www.exists(): shutil.rmtree(www)
 (www / 'fonts').mkdir()
 (www / 'index.html').write_text(html, encoding='utf-8')
 (www / 'online.js').write_text(online, encoding='utf-8')
-shutil.copy(root / 'online-config.js', www / 'online-config.js')
+(www / 'online-config.js').write_text((root / 'online-config.js').read_text(encoding='utf-8') + NO_STRIPE, encoding='utf-8')
 for m in MEDIA: shutil.copy(root / m, www / m)
 (www / 'vendor' / 'three.min.js').write_bytes(fetch(THREE))
 (www / 'vendor' / 'ammo.js').write_bytes(fetch(AMMO))

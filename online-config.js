@@ -18,6 +18,11 @@ window.MUSHTAQ_ONLINE = {
   },
   // Your player id, which lets you remove anyone's tracks and times.
   ownerUid: 'vjYrgACQ22fGTkRh3UgE3wWnFJE2',
+  // Selling the Pro cars on the website through Stripe: off until it's set up
+  // (see "Selling the Pro cars on the website" in README.md), then
+  //   payments: { region: 'europe-west2', price: '£0.99' },
+  // The iPhone and iPad app never shows it: it sells them through Apple.
+  payments: null,
 };
 
 /* Filled in, it looks like this:

@@ -182,6 +182,8 @@ Then click **Add for Review → Submit to App Review**. A review usually takes
 ## Update 1.1 — Pro cars (in-app purchases)
 
 Monetization → In-App Purchases → **+** → **Non-Consumable**, once per car. Price **£0.99**.
+(The website can also sell them by card through Stripe, see README.md. That's never in
+the app: `tools/build_ios.py` switches it off there, as Apple requires in-app purchase.)
 Review screenshot: the matching picture in `app-store/pro-cars/`.
 
 | Reference name | Product ID | Screenshot |

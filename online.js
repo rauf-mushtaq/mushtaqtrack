@@ -8,6 +8,10 @@
 //   db   - shared documents, in Cloud Firestore
 //   user - a player id for each browser, from Firebase anonymous sign-in
 //   room - live rooms (who's here and what they're doing), in the Realtime Database
+// and one thing of its own, when online-config.js has payments set:
+//   shop - buying the Pro cars by card, through Stripe (Cloud Functions in
+//          functions/). Only on the website: never in the iPhone and iPad app,
+//          which sells them through Apple, and not on game portals.
 // Only the parts of those interfaces the game uses are here. With no settings
 // in online-config.js this file does nothing and the game is single-player.
 (function () {
@@ -16,6 +20,7 @@
   if (!cfg || !cfg.firebase || !cfg.firebase.projectId) return;
 
   const SDK = 'https://www.gstatic.com/firebasejs/10.14.1/';
+  const pay = cfg.payments && !window.Capacitor && !window.MT_PORTAL ? cfg.payments : null;
   const load = file => new Promise((resolve, reject) => {
     const s = document.createElement('script');
     s.src = SDK + file; s.onload = resolve; s.onerror = () => reject(new Error('Could not load ' + file));
@@ -23,7 +28,7 @@
   });
   const timeout = (p, ms) => Promise.race([p, new Promise((_, reject) => setTimeout(() => reject(new Error('Firebase did not answer')), ms))]);
   const ready = timeout(load('firebase-app-compat.js')
-    .then(() => Promise.all(['firebase-auth-compat.js', 'firebase-firestore-compat.js', 'firebase-database-compat.js'].map(load)))
+    .then(() => Promise.all(['firebase-auth-compat.js', 'firebase-firestore-compat.js', 'firebase-database-compat.js', ...(pay ? ['firebase-functions-compat.js'] : [])].map(load)))
     .then(start), 60000)
     .catch(e => { console.warn('MushtaqTrack: the online features are off.', e); return {}; });
   window.claude = Object.freeze({ use: name => ready.then(api => api[name] || null) });
@@ -40,7 +45,7 @@
     }
     const signedIn = await new Promise(resolve => { const off = auth.onAuthStateChanged(u => { off(); resolve(u); }); });
     const uid = (signedIn || (await auth.signInAnonymously()).user).uid;
-    return { db: makeDb(fs), user: makeUser(uid), room: makeRoom(rtdb, uid) };
+    return { db: makeDb(fs), user: makeUser(uid), room: makeRoom(rtdb, uid), ...(pay ? { shop: makeShop(fs, uid) } : {}) };
   }
 
   // ---- db ------------------------------------------------------------------
@@ -89,6 +94,25 @@
       canEdit: async () => owner,
       can: async () => true,
       profiles: async ids => Object.fromEntries(ids.map(id => [id, { id, name: '' }])),
+    });
+  }
+
+  // ---- shop ----------------------------------------------------------------
+  // checkout(car) gives the address of a Stripe checkout page for that Pro car;
+  // redeem(code) adds a purchase code's cars to this browser; watch(fn) tells fn
+  // what this browser owns ({cars, code}) now and whenever that changes.
+  function makeShop(fs, uid) {
+    const fns = firebase.app().functions(pay.region || 'europe-west2');
+    if (cfg.emulators) fns.useEmulator('127.0.0.1', 5001);
+    const call = (name, data) => fns.httpsCallable(name, { timeout: 30000 })(data).then(r => r.data, e => {
+      const err = new Error((e && e.message) || 'The shop didn’t answer'); err.code = String((e && e.code) || 'unavailable').replace(/^functions\//, ''); throw err;
+    });
+    const owned = d => ({ cars: (d.exists && Array.isArray(d.get('cars')) && d.get('cars')) || [], code: (d.exists && d.get('code')) || '' });
+    return Object.freeze({
+      price: pay.price || '£0.99',
+      checkout: car => call('checkout', { car, back: location.origin + location.pathname }),
+      redeem: code => call('redeem', { code }),
+      watch: (fn, onError) => fs.doc('purchases/' + uid).onSnapshot(d => fn(owned(d)), e => onError && onError(e)),
     });
   }
 

@@ -59,6 +59,7 @@ The game was written to run as a Claude artifact too, where the artifact runtime
 - **The creator**: in a live race or the City, the game's creator shows to everyone as **Rauf Mushtaq The Creator**: a gold title over their name, a beam of gold light over their car, a gold ring round their dot on the minimap, and the title in gold in the lists of players. When they join a race room or drive into the City while other people are there, everyone hears the first five seconds of the Silver Agent's theme (people who arrive after them don't). The creator is whoever logs in with the creator's password on that device, by typing the creator's name. The password isn't in this repository: it opens a key that the game keeps encrypted with it. The browser signs its player id with that key, and everyone else checks the signature, which only works for that player's own id, so nobody else can copy it.
 
 - **Car of the Month**: with your own car in the garage, **Enter Car of the Month** sends its design in, with your name (one a month: sending another replaces it). Only you and the game's owner can see an entry. The owner's garage has **Review entries**: it shows this month's and last month's entries one by one in the showroom, and **Pick this car** makes one the Car of the Month. It then appears in everyone's garage with a 🏆, “designed by” its maker, for anyone to drive, until the owner picks another (or presses Remove the Car of the Month); its maker gets a message the next time they open the game. This needs the Car of the Month part of [`firestore.rules`](firestore.rules): if you published the rules before it was added, publish them again (Firestore Database → Rules).
+- **Pro cars on the website**: once [selling the Pro cars on the website](#selling-the-pro-cars-on-the-website) is set up, players can buy them in the garage by card, through Stripe (in the app they're bought through Apple). Each buyer gets a purchase code that brings their cars to another browser.
 - **Report and block**: tap (or click) another player's name in a chat, on a leaderboard, in a race room or under their community track to report them or block them. A report (the reason, an optional note, their name and their last few messages, and the track if it's about one) goes to Firestore, filed under the reporter's player id, and only the owner can read it: in the Firebase console open **Firestore Database → Data → reports**, then a reporter's id, then **sent**. Blocking is kept on that device: the player's messages, races and tracks are hidden and their name reads "Blocked player" (Settings has Unblock all). The Controls screen gives the contact email for reporting a problem.
 Anyone who opens the page can publish tracks, post times and race. Each player can only change their own data; the game's owner (you, once your player id is in the settings) can remove anyone's tracks and times.
 
@@ -80,9 +81,74 @@ The free plan comfortably covers a group of friends. Shared lists are read in fu
 
 To try the online features on your own computer without a Firebase project, run `firebase emulators:start --project demo-mushtaqtrack` here (with the [Firebase CLI](https://firebase.google.com/docs/cli)), serve this folder with any local web server, and add `emulators: true` to the settings in `online-config.js`.
 
+## Selling the Pro cars on the website
+
+In the iPhone and iPad app the Pro cars are sold through Apple (in-app purchase), as the App Store requires: an app can't sell things to use in it any other way (App Review Guideline 3.1.1). On the website they can also be sold by card, through [Stripe](https://stripe.com). That's built in but **off** until you set it up as below. With it on, the garage on the website shows **Buy the Nightshade · £0.99** and so on (instead of "Get it in the iPhone and iPad app"), and Buy opens Stripe's checkout page.
+
+It never appears in the app: `tools/build_ios.py` switches it off in the app's copy of the settings, and the game also leaves it out whenever it's running inside the app. It's off in the CrazyGames build too. Cars bought on the website are for the website, and cars bought in the app are for the app.
+
+**How it works.** Three Cloud Functions in [`functions/`](functions/index.js) do the part a web page can't (they hold the Stripe secret key):
+
+- **checkout**: the game asks it for a checkout page for one car. It makes a Stripe Checkout page for £0.99, and the game goes to it. After paying, Stripe sends the player back to the game.
+- **stripeWebhook**: Stripe tells it when a payment has gone through, and the car is added to that player's purchases (Firestore `purchases/<player id>`, which only the functions can write). The game sees it straight away: "The Nightshade is yours!" If a payment is refunded or disputed, Stripe tells it that too and the car is taken back.
+- **redeem**: each buyer gets a **purchase code** (like `ABCD-EFGH-JKLM`), shown after they pay and under **Restore purchases** in the garage. Entering it in another browser (or after clearing this one) brings their Pro cars there too, in up to 10 browsers.
+
+The game only stores the player id, the cars, the purchase code and each checkout's Stripe reference (`orders/<checkout id>`). Players' names, emails and cards stay with Stripe.
+
+**Costs.**
+- Cloud Functions need Firebase's **Blaze** plan (pay as you go). It has the same free allowance as the free plan, and a game this size stays inside it. Set a budget alert so you'd hear about any charge.
+- Stripe charges about 1.5% + 20p for a UK card.
+- **Stripe Managed Payments** is switched on in these settings. With it, Stripe is the seller and works out, charges and pays the VAT and sales taxes in every country. It costs 3.5% more. Without it, selling to players abroad means registering for VAT in their countries yourself (for the EU, from the first sale).
+- At £0.99, VAT included, you get about 57p a car with Managed Payments. Apple pays about 70p, after its 15% Small Business rate.
+
+**Setting it up** (on your Mac, in your copy of this repository; test mode first):
+
+1. **Stripe.** Create an account at [stripe.com](https://stripe.com) and stay in **test mode** (a sandbox) for now. In the Dashboard, turn on **Managed Payments** (Settings → Managed Payments). If you'd rather handle VAT yourself, set `MANAGED_PAYMENTS=false` in [`functions/.env`](functions/.env) instead.
+2. **Blaze plan.** In the [Firebase console](https://console.firebase.google.com), open the project, then ⚙ → **Usage and billing** → **Details & settings** → **Modify plan** → **Blaze**. Add a budget alert (£5, say).
+3. **Firebase CLI.** In Terminal:
+   ```
+   npm install -g firebase-tools
+   firebase login
+   cd ~/Documents/mushtaqtrack
+   git pull
+   cd functions && npm install && cd ..
+   ```
+4. **The webhook.** In Stripe: **Developers → Webhooks → Add destination** (or **Add endpoint**).
+   - Choose your account's events, and these four: `checkout.session.completed`, `checkout.session.async_payment_succeeded`, `charge.refunded` and `charge.dispute.created`.
+   - The endpoint URL is `https://europe-west2-mushtaqtrack-f15f2.cloudfunctions.net/stripeWebhook`.
+   - Save it, then reveal and copy its **Signing secret** (`whsec_...`).
+5. **The two secrets.** Run each of these and paste the value when asked. Keep them out of every file in the repository.
+   ```
+   firebase functions:secrets:set STRIPE_WEBHOOK_SECRET --project mushtaqtrack-f15f2
+   firebase functions:secrets:set STRIPE_SECRET_KEY --project mushtaqtrack-f15f2
+   ```
+   The first is the signing secret from step 4. The second is the **Secret key** from **Developers → API keys** (`sk_test_...` in test mode).
+6. **Deploy** the functions and the Firestore rules (the rules now include `purchases`):
+   ```
+   firebase deploy --only functions,firestore:rules --project mushtaqtrack-f15f2
+   ```
+   If it says the webhook's address is different from step 4, put the address it prints into the Stripe webhook instead.
+7. **Switch it on.** In [`online-config.js`](online-config.js), change `payments: null,` to `payments: { region: 'europe-west2', price: '£0.99' },` then commit and push.
+8. **Test.** Buy a Pro car on the website with Stripe's test card `4242 4242 4242 4242` (any future date, any CVC). The car should arrive within a few seconds, with a purchase code. Then:
+   - Try the code in another browser under **Restore purchases**.
+   - Refund the payment in the Stripe Dashboard: the car goes back.
+9. **Go live.** In Stripe, finish activating your account (your details and bank account) and switch to live mode. Then:
+   - Make the same webhook in live mode.
+   - Run step 5 again with the live signing secret and the live secret key (`sk_live_...`).
+   - Deploy the functions again (`firebase deploy --only functions --project mushtaqtrack-f15f2`).
+
+**Changing the price.** Change `PRICE` (in pence) in `functions/.env` and `price` in `online-config.js` together, then deploy the functions and push.
+
+**A player who lost their purchase code.**
+1. Find their payment in the Stripe Dashboard (search by their email).
+2. Open its Checkout Session and copy its id (`cs_...`).
+3. In the Firebase console, open **Firestore → orders →** that id. Their code is in `code`.
+
+**Refunds.** Refund the payment in the Stripe Dashboard: the car is taken back automatically.
+
 ## CrazyGames
 
-`tools/build_crazygames.py` builds the zip to upload to CrazyGames: `python3 tools/build_crazygames.py mushtaqtrack-crazygames.zip` from this folder. It puts three.js and Ammo.js in the zip (loaded from it rather than from the CDNs), leaves out the app install parts, keeps the online features (so CrazyGames players share the leaderboards, races and City with this page), and sets `window.MT_PORTAL` so challenges are codes rather than links back here.
+`tools/build_crazygames.py` builds the zip to upload to CrazyGames: `python3 tools/build_crazygames.py mushtaqtrack-crazygames.zip` from this folder. It puts three.js and Ammo.js in the zip (loaded from it rather than from the CDNs), leaves out the app install parts, keeps the online features (so CrazyGames players share the leaderboards, races and City with this page; selling the Pro cars through Stripe is left out), and sets `window.MT_PORTAL` so challenges are codes rather than links back here.
 
 ## Controls
 
