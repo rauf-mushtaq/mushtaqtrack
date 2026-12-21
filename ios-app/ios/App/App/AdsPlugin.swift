@@ -14,8 +14,9 @@ import UserMessagingPlatform
 //   show()    -> { status: "rewarded" | "closed" | "unavailable" }
 // Until Google's Mobile Ads SDK is added to the app (APP_STORE.md says how),
 // show() is always "unavailable" and the game shows its own one-minute ad.
-// The ad unit comes from Info.plist (MTRewardedAdUnit); without it, Google's
-// test unit, which only ever shows test ads.
+// The ad unit comes from Info.plist (MTRewardedAdUnit). Builds run from Xcode
+// (Debug) always use Google's test unit, which only shows test ads, so testing
+// never touches the real ads; archived builds (Release) use the real unit.
 @objc(AdsPlugin)
 public class AdsPlugin: CAPPlugin, CAPBridgedPlugin {
     public let identifier = "AdsPlugin"
@@ -28,8 +29,12 @@ public class AdsPlugin: CAPPlugin, CAPBridgedPlugin {
 #if canImport(GoogleMobileAds)
     private static let testUnit = "ca-app-pub-3940256099942544/1712485313"
     private var unitId: String {
+#if DEBUG
+        return AdsPlugin.testUnit
+#else
         let id = (Bundle.main.object(forInfoDictionaryKey: "MTRewardedAdUnit") as? String) ?? ""
         return id.isEmpty ? AdsPlugin.testUnit : id
+#endif
     }
     // All of these are only touched on the main thread.
     private var ad: RewardedAd?

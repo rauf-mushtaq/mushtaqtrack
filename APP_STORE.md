@@ -323,10 +323,12 @@ Report an ad**, which Apple asks for.
 6. **Payments**: name, address and bank details, or AdMob can't pay you
    (Google pays monthly once you pass its payment threshold).
 
-**2. Send Claude the App ID and the ad unit ID.** Claude puts them in
-`Info.plist` (`GADApplicationIdentifier` and `MTRewardedAdUnit`), changes the
-**Ads** part of the privacy policy to say the app's ads come from Google, and
-updates the reviewer notes. (They're not secret: they're in every app.)
+**2. The IDs are in.** `Info.plist` has the app's own AdMob App ID
+(`ca-app-pub-6596887661213693~3396848040`) and the Car Designer rewarded unit
+(`ca-app-pub-6596887661213693/8256449173`). They do nothing until Google's SDK
+is added (step 3), so 1.1 can go with them in. When the ads version goes,
+Claude changes the **Ads** part of the privacy policy to say the app's ads come
+from Google.
 
 **3. On the Mac: add Google's SDK**
 ```
@@ -341,8 +343,9 @@ open ios-app/ios/App/App.xcodeproj
 2. The same for
    `https://github.com/googleads/swift-package-manager-google-user-messaging-platform.git`
    (`3.0.0`, product **UserMessagingPlatform**, target **App**): the consent form.
-3. Before you test with your real IDs, add your iPhone in AdMob → **Settings →
-   Test devices**, and never tap your own live ads (Google can close the
+3. Running from Xcode (▶) always shows Google's **test** ads (marked "Test
+   Ad"), so testing is safe. Only the archived App Store build shows real ads.
+   Never tap your own real ads in the App Store version (Google can close the
    account for it).
 4. Run it on your iPhone (▶): **Garage → Design your own car → Watch the ad**.
    You should get the consent form (UK), then an ad; when it ends the designer
