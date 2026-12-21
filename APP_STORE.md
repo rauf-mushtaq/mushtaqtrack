@@ -134,7 +134,7 @@ App Store Connect → your app → **iOS App 1.0 Prepare for Submission**.
 - Every other content question: None
 - **User-generated content: Yes** (chat, names, shared tracks, car designs)
 - **Messaging and chat: Yes** (live races and the City)
-- **Advertising: Yes** (the optional ad that opens the Car Designer)
+- **Advertising: Yes** (optional ads the player chooses to watch: to open the Car Designer, try a Pro car for one race, or unlock a paint)
 - **Contests: No**
 - Unrestricted web access: No · Gambling: No · Simulated gambling: No · Loot
   boxes: No · Parental controls: No · Age assurance: No
@@ -181,6 +181,11 @@ required: No**. In **Notes**, paste:
 > the player chooses to watch; the ad is the game's own showcase of its Pro cars
 > (no ad network, nothing collected). The ad is labelled "Ad", has a Close button
 > (closing it early just leaves the designer locked) and a "Report ad" button.
+>
+> The same optional ad can also be watched to try a Pro car for one race
+> (Garage → tap a Pro car → "Try it: watch an ad"; it goes back when the player
+> leaves that track, and buying is still the only way to keep it) or to unlock one
+> of six extra paints (Garage → Paint → a swatch with ▶). Nothing else needs an ad.
 >
 > Nothing in the app is hidden or locked behind a password or secret code. The
 > only extra controls are moderation buttons that appear on the developer's own
@@ -243,6 +248,9 @@ one; the first version to be released doesn't):
 > • 10 Pro tracks, built for Pro-car speed: long straights, fast sweepers, banks, loops and a super boost leap. Only a Pro car can race them.
 > • Easier handling at high speed: fast cars hold their line through corners and quick direction changes.
 > • Kerbs are now ramps you can drive over.
+> • Try any Pro car for one race by watching an ad.
+> • Six new paints, each unlocked by watching an ad.
+> • Design your own car in the new Car Designer.
 
 ## Sending 1.1
 
@@ -367,9 +375,12 @@ open ios-app/ios/App/App.xcodeproj
    > Car Designer: Garage → "Design your own car". It opens after a rewarded ad
    > from Google AdMob that the player chooses to watch (in the UK and EU after
    > Google's consent form). Closing the ad early leaves the designer locked.
+   > The same ad can be watched to try a Pro car for one race (Garage → tap a
+   > Pro car → "Try it: watch an ad") or to unlock one of six paints (Garage →
+   > Paint → a swatch with ▶).
    > Ads can be reported from Settings → Report an ad. The app doesn't track
    > users and doesn't show the App Tracking Transparency prompt.
-5. **What's New**: "The Car Designer now opens with a short video ad."
+5. **What's New**: "The Car Designer, Pro car tries and ad paints now use short video ads."
 
 **5. (Optional) app-ads.txt.** AdMob pays more when it can check an
 `app-ads.txt` at the root of your website (`https://rauf-mushtaq.github.io/app-ads.txt`,
