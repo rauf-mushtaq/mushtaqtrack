@@ -3,4 +3,4 @@ Ammo.js (vendor/ammo.js, as shipped with three.js 0.110.0): zlib licence, a port
 Firebase JavaScript SDK 10.14.1 (vendor/firebase/): Apache License 2.0, Copyright Google LLC. https://github.com/firebase/firebase-js-sdk
 Fonts Chakra Petch, Barlow and Azeret Mono (fonts/): SIL Open Font License 1.1, licence texts in fonts/OFL-*.txt.
 Music (music-menu.mp3, music-race.mp3, music-night.mp3, music-breaks.mp3, music-rock.mp3): original, made for the game (tools/music.py).
-Music (agent-theme.mp3): "Classy and Dangerous (Inspired by 007)" by Luis_Humanoide, from Pixabay, under the Pixabay Content License. https://pixabay.com/service/license-summary/
+Music (agent-theme.mp3): "Classy and Dangerous" by Luis_Humanoide, from Pixabay, under the Pixabay Content License. https://pixabay.com/service/license-summary/

@@ -42,6 +42,11 @@ html = swap(html, f'<script src="{AMMO}"></script>', '<script src="vendor/ammo.j
 html = swap(html, '<link rel="manifest" href="manifest.webmanifest">\n', '')
 html = swap(html, '<link rel="apple-touch-icon" href="icon-180.png">\n', '')
 html = swap(html, '<script src="webshop.js"></script>\n', '')
+html = swap(html, '<!-- The online features on GitHub Pages, through Firebase (see README.md). -->\n', '')
+# The hooks the website's tests use aren't needed in the app.
+hooks = re.findall(r'\n// Debug/test hooks\.\nwindow\.__mt = \{[^\n]*\};\n', html)
+assert len(hooks) == 1, 'the test hooks were not found once'
+html = html.replace(hooks[0], '\n')
 html = swap(html, "<script>if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));</script>\n", '')
 html = swap(html, '<link rel="preconnect" href="https://fonts.googleapis.com">\n', '')
 html = swap(html, '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n', '')
@@ -81,7 +86,7 @@ for family, folder in FONT_LICENCES.items():
     'Firebase JavaScript SDK 10.14.1 (vendor/firebase/): Apache License 2.0, Copyright Google LLC. https://github.com/firebase/firebase-js-sdk\n'
     'Fonts Chakra Petch, Barlow and Azeret Mono (fonts/): SIL Open Font License 1.1, licence texts in fonts/OFL-*.txt.\n'
     'Music (music-menu.mp3, music-race.mp3, music-night.mp3, music-breaks.mp3, music-rock.mp3): original, made for the game (tools/music.py).\n'
-    'Music (agent-theme.mp3): "Classy and Dangerous (Inspired by 007)" by Luis_Humanoide, from Pixabay, under the Pixabay Content License. https://pixabay.com/service/license-summary/\n',
+    'Music (agent-theme.mp3): "Classy and Dangerous" by Luis_Humanoide, from Pixabay, under the Pixabay Content License. https://pixabay.com/service/license-summary/\n',
     encoding='utf-8')
 files = [p for p in www.rglob('*') if p.is_file()]
 print(f'{www}: {len(files)} files, {sum(p.stat().st_size for p in files) / 1e6:.1f} MB')

@@ -105,10 +105,13 @@ App Store Connect → your app → **iOS App 1.0 Prepare for Submission**.
 > • Drive around an open City with other players and chat
 > • Build your own tracks in the editor and share them with everyone
 > • Unlock and paint cars in the Garage
+> • Design your own car, and enter it for Car of the Month
+> • 10 optional Pro cars to buy, with their own Pro leaderboards
 > • Night tracks, drifting, checkpoints and instant restarts
 > • Touch controls for iPhone and iPad, or plug in a controller or keyboard
 >
-> No ads. No tracking. (From 1.1: optional Pro cars to buy.)
+> No tracking. The only ad is one you can choose to watch, to open the Car
+> Designer.
 
 **Keywords** (100 characters max):
 > racing,stunt,car,loop,track,time trial,ghost,drift,editor,racer,arcade,low poly,speedrun
@@ -116,7 +119,7 @@ App Store Connect → your app → **iOS App 1.0 Prepare for Submission**.
 **Support URL:** `https://rauf-mushtaq.github.io/mushtaqtrack/support.html`
 **Marketing URL:** `https://rauf-mushtaq.github.io/mushtaqtrack/` (optional)
 **Copyright:** `2026 Rauf Mushtaq`
-**Version:** 1.0 – under **Build**, click **+** and pick the uploaded build.
+**Version:** 1.1 – under **Build**, click **+** and pick the uploaded build.
 
 **App information** (left sidebar):
 - Subtitle: `Stunt racing with loops & jumps`
@@ -129,9 +132,13 @@ App Store Connect → your app → **iOS App 1.0 Prepare for Submission**.
 **Age rating** (questionnaire):
 - Cartoon or fantasy violence: None
 - Every other content question: None
-- **User-generated content: Yes** (chat, names, shared tracks)
-- Messaging and chat: Yes
-- Unrestricted web access: No · Gambling: No · Contests: No
+- **User-generated content: Yes** (chat, names, shared tracks, car designs)
+- **Messaging and chat: Yes** (live races and the City)
+- **Advertising: Yes** (the optional ad that opens the Car Designer)
+- **Contests: Yes** (Car of the Month: the developer picks one player's car each
+  month; no money prize)
+- Unrestricted web access: No · Gambling: No · Simulated gambling: No · Loot
+  boxes: No · Parental controls: No · Age assurance: No
 - Expect **12+** or **13+**.
 
 **App Privacy** → Privacy Policy URL:
@@ -139,12 +146,15 @@ App Store Connect → your app → **iOS App 1.0 Prepare for Submission**.
 - "Do you collect data?" → **Yes**
 - **Identifiers → User ID** (the anonymous player id): App Functionality; *not*
   linked to identity; *not* used for tracking.
-- **User Content → Other User Content** (name, chat, shared tracks): App
+- **User Content → Other User Content** (name, chat, shared tracks, and the
+  reports players send about a player or an ad): App
   Functionality; not linked to identity; not used for tracking.
-- **Usage Data → Product Interaction** is not collected. Choose **Other Data → Other
-  Data Types** (race times and ghosts): App Functionality; not linked; not
+- **User Content → Gameplay Content** (race times, ghosts, published tracks,
+  car designs entered for Car of the Month): App Functionality; not linked; not
   tracking.
-- Nothing else (no contact info, location, purchases, diagnostics or ads).
+- Nothing else: no contact info, location, usage data, diagnostics or ad data.
+  Purchases go through Apple; the app doesn't collect them. (If you answered
+  **Other Data Types** for times and ghosts before, change it to Gameplay Content.)
 
 **Pricing and Availability:** Free; all countries (or the ones you want).
 
@@ -153,17 +163,37 @@ App Store Connect → your app → **iOS App 1.0 Prepare for Submission**.
 Under **App Review Information**: your name, phone and email; **Sign-in
 required: No**. In **Notes**, paste:
 
-> No account is needed; online features use an anonymous player id.
-> Players can report or block any other player by tapping their name (on
-> leaderboards, shared tracks, race rooms and City chat). Chat and names
-> are filtered for offensive words. Reports are reviewed within 24 hours, and
-> Settings → "Delete" removes the player's online data.
-> Nothing in the game is hidden or locked behind a password or secret code. The 10 Pro
-> cars are in-app purchases (Garage → tap a Pro car → Buy; "Restore purchases"
-> is under the Pro cars). The Car Designer (Garage → Design your own car) opens
-> after an ad the player chooses to watch. On the developer's own device only,
-> there are moderation buttons (remove a leaderboard time or a shared track, and
-> review Car of the Month entries).
+> No account or sign-in is needed. The online features (leaderboards, live
+> races, the City, shared tracks, Car of the Month) use an anonymous player id
+> and need an internet connection; everything else works offline.
+>
+> Community safety: before a player uses anything other players see (choosing
+> their own name, live races and the City with their chat, publishing a track,
+> Car of the Month), the app asks them to agree to the community rules, which
+> have zero tolerance for objectionable content and abusive players. Names, chat,
+> track names and car names are filtered for offensive words. Players can report
+> or block anyone by tapping their name (on leaderboards, shared tracks, race
+> rooms and City chat); reports are reviewed within 24 hours. Settings has the
+> privacy policy, the rules, and "Delete", which removes the player's online data.
+>
+> In-app purchases: 10 Pro cars (non-consumable). Garage → tap a Pro car, then
+> tap it again or "Buy the …" → Buy. "Restore purchases" is under the Pro cars.
+>
+> Car Designer: Garage → "Design your own car". It opens after a one-minute ad
+> the player chooses to watch; the ad is the game's own showcase of its Pro cars
+> (no ad network, nothing collected). The ad is labelled "Ad", has a Close button
+> (closing it early just leaves the designer locked) and a "Report ad" button.
+>
+> Car of the Month: free to enter from the garage with a designed car; the
+> developer picks one car a month and it's shown in every player's garage with
+> the designer's name. There is no money prize. The official rules are shown in
+> the app when entering and on the rules page, and say Apple is not a sponsor
+> and not involved.
+>
+> Nothing in the app is hidden or locked behind a password or secret code. The
+> only extra controls are moderation buttons that appear on the developer's own
+> device (removing a leaderboard time or a shared track, and reviewing Car of the
+> Month entries).
 
 Then click **Add for Review → Submit to App Review**. A review usually takes
 1–3 days. If Apple asks a question, it appears in App Store Connect; reply there.
@@ -209,28 +239,67 @@ before submitting. Purchases only work once the Paid Apps Agreement is Active.
 
 **After the Guideline 5.6 rejection of 1.0.** Apple rejected 1.0 because one car was
 unlocked with a developer password. That's gone from 1.1: there's no password, no
-reserved name and nothing hidden. To send 1.1 instead of 1.0:
-1. In App Store Connect, open the rejected **iOS App 1.0** and change its version
-   number to **1.1** (an app that's never been released can rename its version).
-2. Create the 10 purchases above, and on the version page, under **In-App
-   Purchases and Subscriptions**, add all 10.
-3. On the Mac: `git pull`; in Xcode (target App → General) check **Version** is 1.1
-   and raise **Build** by one; **Product → Archive → Distribute App**.
-4. When the build has processed, choose it on the version page, replace the
-   reviewer **Notes** with the ones in Part 7, and **Add for Review**.
-5. Reply to Apple's message in **App Review** (Resolution Center), for example:
-   "Thank you for the review. The car that was unlocked with a developer password
-   has been removed. Version 1.1 has no passwords, secret codes or hidden
-   features: every car is earned by playing, made in the Car Designer, or one of
-   the 10 Pro cars sold as in-app purchases. The developer's device only has moderation buttons for
-   player content, described in the review notes."
+reserved name and nothing hidden. The steps to send 1.1 are in
+[Sending 1.1](#sending-11) below.
 
-**What's New in 1.1** (paste into the version's "What's New" box):
+**What's New in 1.1** (paste into the version's "What's New" box, if the page has
+one; the first version to be released doesn't):
 
 > • 10 Pro cars, £0.99 each, with their own Pro leaderboards.
 > • 10 Pro tracks, built for Pro-car speed: long straights, fast sweepers, banks, loops and a super boost leap. Only a Pro car can race them.
 > • Easier handling at high speed: fast cars hold their line through corners and quick direction changes.
 > • Kerbs are now ramps you can drive over.
+
+## Sending 1.1
+
+Do these in order. The app's text, the reviewer notes and the answers above are
+already updated for 1.1.
+
+1. **Publish the Firestore rules** (Car of the Month doesn't work without them).
+   Firebase console → **Firestore Database → Rules** → select everything → paste
+   the whole of `firestore.rules` from this repository → **Publish**. To check:
+   on the website, design a car and press **Enter Car of the Month**: it should
+   say it's entered, not "isn't open yet".
+2. **Agreements.** App Store Connect → **Business** (or Agreements, Tax, and
+   Banking): the **Paid Apps** agreement must say **Active**.
+3. **The 10 in-app purchases.** Create them as in [Update 1.1](#update-11--pro-cars-in-app-purchases)
+   (Non-Consumable, £0.99, display name and description, the review screenshot
+   from `app-store/pro-cars/`). Each should end up **Ready to Submit**.
+4. **The build.** On the Mac:
+   ```
+   cd ~/Documents/mushtaqtrack
+   git pull
+   open ios-app/ios/App/App.xcodeproj
+   ```
+   - Left sidebar → **App** (project) → **Package Dependencies**: there should be
+     no GoogleMobileAds or UserMessagingPlatform. If you added them, select each
+     and press **−** (ads come in a later version).
+   - Target **App → General**: **Version** `1.1`, **Build** one more than the
+     last build you uploaded (if unsure, `3`).
+   - Optional, recommended: run it on your iPhone (▶) and check: after the
+     first race, choosing a name shows the **Community rules**; **Settings**
+     has the Privacy policy and rules links; a Pro car's Buy screen opens.
+   - Destination **Any iOS Device (arm64)** → **Product → Archive** →
+     **Distribute App → App Store Connect → Distribute**.
+5. **The version page** (App Store Connect → your app → the rejected version):
+   - Change the version number to **1.1** (an app that has never been released
+     can do this). If App Store Connect won't let you, use **+ Version** → 1.1.
+   - **Description**, **age rating** and **App Privacy**: as in Part 6 (they've
+     changed: no more "No ads", Advertising and Contests are Yes, Gameplay
+     Content replaces Other Data Types).
+   - **Build**: pick the new one once it has processed (10–30 minutes).
+   - **In-App Purchases and Subscriptions**: add all 10 Pro cars.
+   - **App Review Information → Notes**: the text in Part 7.
+   - **Add for Review → Submit to App Review**.
+6. **Reply to Apple** in **App Review** (the message about Guideline 5.6):
+   > Thank you for the review. The car that was unlocked with a developer
+   > password has been removed. Version 1.1 has no passwords, secret codes or
+   > hidden features: every car is free from the start, won with Gold medals,
+   > made in the Car Designer, or one of the 10 Pro cars sold as in-app purchases. The only extra controls
+   > are moderation buttons on the developer's own device, described in the
+   > review notes. We've also added community rules that players agree to before
+   > using online features, privacy policy and rules links in Settings, and
+   > official rules for the monthly Car of the Month showcase.
 
 ## Car Designer, Car of the Month and rewarded ads (AdMob)
 
@@ -312,11 +381,11 @@ your Info.plist" has a longer list for other ad buyers; adding it is optional.
    - Usage Data → **Product Interaction**, **Advertising Data**
    - Diagnostics → **Crash Data**, **Performance Data**, **Other Diagnostic Data**
    Google's page "Prepare for Apple's App Store data disclosure requirements"
-   lists what the SDK collects, if you want to check. (The privacy policy at
-   `privacy.html` already covers the ads.)
+   lists what the SDK collects, if you want to check. Also have the **Ads**
+   section of `privacy.html` changed to say the app's ads now come from Google
+   AdMob (Claude can do this), and the reviewer notes' Car Designer paragraph.
 2. If the age rating questions ask about ads, answer **Yes**.
-3. In the description, change "No ads. No tracking." to "No tracking. The
-   only ads are ones you choose to watch, to open the Car Designer."
+3. The description already says the only ad is one the player chooses to watch.
 4. Bump the **Build** number (Xcode → target App → General), **Product →
    Archive → Distribute App**, then add the build to the version.
 5. In **Notes for the reviewer** add: "The Car Designer (Garage → Design your
